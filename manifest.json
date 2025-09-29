@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Stake Daily Reminder (Safe)",
+  "version": "1.0",
+  "description": "Reminds you to claim Stake.us daily bonus. Detects your manual claim click and starts a 24-hour timer. Does NOT automate clicks.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://stake.us/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Stake Daily Reminder"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://stake.us/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
